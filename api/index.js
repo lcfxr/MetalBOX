@@ -12,6 +12,9 @@ app.use(express.json());
 // Todo lo de usuarios está en rutas/usuarios.js
 app.use('/usuarios', require('./rutas/usuarios'));
 
+
+app.use('/conciertos', require('./rutas/conciertos'));
+
 // Página principal
 app.get('/', (req, res) => {
   res.json({ mensaje: 'Servidor de MetalBox funcionando' });
