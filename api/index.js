@@ -1,10 +1,14 @@
-// Traigo Express y la conexión con la base de datos
+// Traigo Express, CORS y la conexión con la base de datos
 const express = require('express');
+const cors = require('cors');
 const db = require('./db');
 
 // Creo el servidor
 const app = express();
 const PUERTO = 3000;
+
+// Permito que la app web llame al servidor
+app.use(cors());
 
 // Entiendo los datos que llegan en JSON
 app.use(express.json());
@@ -12,7 +16,7 @@ app.use(express.json());
 // Todo lo de usuarios está en rutas/usuarios.js
 app.use('/usuarios', require('./rutas/usuarios'));
 
-
+// Todo lo de conciertos está en rutas/conciertos.js
 app.use('/conciertos', require('./rutas/conciertos'));
 
 // Página principal

@@ -1,26 +1,30 @@
-// Piezas que uso de React Native y de Expo
+import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import Login from './pantallas/Login';
 
-// App es la pantalla principal: devuelve lo que se ve
 export default function App() {
+  // Aquí guardo la sesión: null significa que nadie ha entrado
+  const [sesion, setSesion] = useState(null);
+
   return (
     <View style={styles.pantalla}>
-      <Text style={styles.titulo}>MetalBox</Text>
-      <Text style={styles.subtitulo}>Tu diario de conciertos</Text>
+      {sesion === null ? (
+        <Login alEntrar={setSesion} />
+      ) : (
+        <Text style={styles.saludo}>{sesion.mensaje}</Text>
+      )}
       <StatusBar style="light" />
     </View>
   );
 }
 
-// Estilos: los colores y tamaños
 const styles = StyleSheet.create({
   pantalla: {
-    flex: 1, // ocupa toda la pantalla
+    flex: 1,
     backgroundColor: '#121212',
-    alignItems: 'center', // centra en horizontal
-    justifyContent: 'center', // centra en vertical
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  titulo: { color: '#ffffff', fontSize: 40, fontWeight: 'bold' },
-  subtitulo: { color: '#bbbbbb', fontSize: 16, marginTop: 8 },
+  saludo: { color: '#ffffff', fontSize: 24, fontWeight: 'bold' },
 });
