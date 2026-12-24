@@ -1,13 +1,25 @@
-// Traigo Express, la librería para crear el servidor
+// Traigo Express y la conexión con la base de datos
 const express = require('express');
+const db = require('./db');
 
 // Creo el servidor
 const app = express();
 const PUERTO = 3000;
 
-// Si alguien entra en "/", le respondo con un mensaje
+// Página principal
 app.get('/', (req, res) => {
   res.json({ mensaje: 'Servidor de MetalBox funcionando' });
+});
+
+// Prueba: cuento las tablas de la base de datos
+app.get('/prueba-bd', async (req, res) => {
+  try {
+    const [tablas] = await db.query('SHOW TABLES');
+    res.json({ mensaje: 'Conectado a MySQL', tablas: tablas.length });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'No puedo conectar con la base de datos' });
+  }
 });
 
 // Enciendo el servidor y se queda esperando
