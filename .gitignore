@@ -1,0 +1,18 @@
+# Librerías de Node (se descargan con npm install)
+node_modules/
+
+# Contraseñas: NUNCA se suben
+.env
+.env.*
+!.env.example
+
+# Archivos que se generan solos
+.expo/
+dist/
+build/
+*.log
+
+# Archivos de Windows y de Word
+Thumbs.db
+desktop.ini
+~$*
