@@ -1,6 +1,7 @@
 // Traigo lo que necesito
 const express = require('express');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const db = require('../db');
 
 const router = express.Router();
@@ -41,6 +42,43 @@ router.post('/registro', async (req, res) => {
         : 'Ese nombre de usuario ya existe, elige otro';
       return res.status(409).json({ mensaje });
     }
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error en el servidor' });
+  }
+});
+
+// LOGIN (CU-02): comprueba quién eres y te da un token
+router.post('/login', async (req, res) => {
+  // 1. Cojo los datos que manda la app
+  const { correo, contrasena } = req.body ?? {};
+
+  if (!correo || !contrasena) {
+    return res.status(400).json({ mensaje: 'Faltan datos' });
+  }
+
+  try {
+    // 2. Busco la cuenta por su correo
+    const [filas] = await db.execute(
+      'SELECT id_usuario, nombre_usuario, contrasena_hash, tipo FROM usuario WHERE correo = ?',
+      [correo]
+    );
+    const usuario = filas[0];
+
+    // 3. Compruebo que existe y que la contraseña coincide
+    if (!usuario || !(await bcrypt.compare(contrasena, usuario.contrasena_hash))) {
+      return res.status(401).json({ mensaje: 'Correo o contraseña incorrectos' });
+    }
+
+    // 4. Creo el token, que dura 7 días
+    const token = jwt.sign(
+      { id_usuario: usuario.id_usuario, tipo: usuario.tipo },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+
+    // 5. Se lo doy a la app
+    res.json({ mensaje: `Hola, ${usuario.nombre_usuario}`, token });
+  } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error en el servidor' });
   }
