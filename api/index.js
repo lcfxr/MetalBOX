@@ -6,6 +6,12 @@ const db = require('./db');
 const app = express();
 const PUERTO = 3000;
 
+// Entiendo los datos que llegan en JSON
+app.use(express.json());
+
+// Todo lo de usuarios está en rutas/usuarios.js
+app.use('/usuarios', require('./rutas/usuarios'));
+
 // Página principal
 app.get('/', (req, res) => {
   res.json({ mensaje: 'Servidor de MetalBox funcionando' });
